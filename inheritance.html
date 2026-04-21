@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inheritance - OOP in Java</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Object-Oriented Programming in Java</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="classes-objects.html">Classes & Objects</a></li>
+                <li><a href="encapsulation.html">Encapsulation</a></li>
+                <li><a href="inheritance.html">Inheritance</a></li>
+                <li><a href="polymorphism.html">Polymorphism</a></li>
+                <li><a href="abstraction.html">Abstraction</a></li>
+                <li><a href="advanced-topics.html">Advanced Topics</a></li>
+                <li><a href="examples.html">Real-World Examples</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Inheritance</h2>
+            <p>Inheritance is a mechanism where one class acquires the properties and behaviors of another class. The
+                class that inherits is called the subclass (or derived class), and the class being inherited from is
+                called the superclass (or base class).</p>
+
+            <h3>Why Inheritance?</h3>
+            <ul>
+                <li><strong>Code Reusability:</strong> Avoid duplicating code</li>
+                <li><strong>Method Overriding:</strong> Customize inherited behavior</li>
+                <li><strong>Polymorphism:</strong> Enables runtime polymorphism</li>
+                <li><strong>Hierarchical Classification:</strong> Natural way to organize classes</li>
+            </ul>
+
+            <h3>Syntax</h3>
+            <p>Use the <code>extends</code> keyword to create a subclass.</p>
+            <pre><code>public class Subclass extends Superclass {
+    // Subclass body
+}</code></pre>
+
+            <h3>Basic Example</h3>
+            <pre><code>// Superclass
+public class Animal {
+    protected String name;
+    
+    public Animal(String name) {
+        this.name = name;
+    }
+    
+    public void eat() {
+        System.out.println(name + " is eating");
+    }
+    
+    public void sleep() {
+        System.out.println(name + " is sleeping");
+    }
+}
+
+// Subclass
+public class Dog extends Animal {
+    private String breed;
+    
+    public Dog(String name, String breed) {
+        super(name);  // Call superclass constructor
+        this.breed = breed;
+    }
+    
+    public void bark() {
+        System.out.println(name + " is barking");
+    }
+    
+    // Override inherited method
+    @Override
+    public void eat() {
+        System.out.println(name + " is eating dog food");
+    }
+}</code></pre>
+
+            <div class="output">
+                <pre>Dog is eating dog food
+Dog is sleeping</pre>
+            </div>
+
+            <h3>The 'super' Keyword</h3>
+            <ul>
+                <li><strong>super():</strong> Calls superclass constructor</li>
+                <li><strong>super.method():</strong> Calls superclass method</li>
+                <li><strong>super.field:</strong> Accesses superclass field</li>
+            </ul>
+
+            <h3>Types of Inheritance</h3>
+            <h4>Single Inheritance</h4>
+            <p>One class extends another class.</p>
+
+            <h4>Multilevel Inheritance</h4>
+            <pre><code>public class Animal { /* ... */ }
+public class Mammal extends Animal { /* ... */ }
+public class Dog extends Mammal { /* ... */ }</code></pre>
+
+            <h4>Hierarchical Inheritance</h4>
+            <pre><code>public class Animal { /* ... */ }
+public class Dog extends Animal { /* ... */ }
+public class Cat extends Animal { /* ... */ }</code></pre>
+
+            <h4>Multiple Inheritance (Not Supported in Java)</h4>
+            <p>Java doesn't support multiple inheritance with classes to avoid the diamond problem. Use interfaces
+                instead.</p>
+
+            <h3>Method Overriding</h3>
+            <p>Subclass provides a specific implementation of a method already defined in its superclass.</p>
+            <pre><code>public class Animal {
+    public void makeSound() {
+        System.out.println("Some sound");
+    }
+}
+
+public class Dog extends Animal {
+    @Override
+    public void makeSound() {
+        System.out.println("Woof!");
+    }
+}
+
+public class Cat extends Animal {
+    @Override
+    public void makeSound() {
+        System.out.println("Meow!");
+    }
+}</code></pre>
+
+            <h3>Rules for Method Overriding</h3>
+            <ul>
+                <li>Method signature must be the same</li>
+                <li>Return type must be the same or covariant</li>
+                <li>Access modifier can be the same or more permissive</li>
+                <li>Cannot override final, static, or private methods</li>
+                <li>Use @Override annotation for clarity</li>
+            </ul>
+
+            <h3>Constructor Chaining</h3>
+            <p>Constructors are not inherited, but subclass constructors must call superclass constructors.</p>
+            <pre><code>public class Vehicle {
+    private String type;
+    
+    public Vehicle(String type) {
+        this.type = type;
+    }
+}
+
+public class Car extends Vehicle {
+    private String model;
+    
+    public Car(String type, String model) {
+        super(type);  // Must be first statement
+        this.model = model;
+    }
+}</code></pre>
+
+            <h3>Access Modifiers in Inheritance</h3>
+            <ul>
+                <li><code>public</code>: Inherited by all subclasses</li>
+                <li><code>protected</code>: Inherited by subclasses in same package or different packages</li>
+                <li><code>default</code>: Inherited only by subclasses in same package</li>
+                <li><code>private</code>: Not inherited</li>
+            </ul>
+
+            <h3>The 'final' Keyword in Inheritance</h3>
+            <ul>
+                <li><code>final</code> class: Cannot be extended</li>
+                <li><code>final</code> method: Cannot be overridden</li>
+            </ul>
+            <pre><code>public final class String {
+    // Cannot be extended
+}
+
+public class Math {
+    public static final double PI = 3.14159;
+    public final void someMethod() {
+        // Cannot be overridden
+    }
+}</code></pre>
+
+            <h3>Inheritance vs. Composition</h3>
+            <p>Sometimes composition (has-a relationship) is preferred over inheritance (is-a relationship).</p>
+            <pre><code>// Inheritance
+public class Car extends Vehicle { /* ... */ }
+
+// Composition
+public class Car {
+    private Engine engine;  // Car has an Engine
+    private Wheel[] wheels;
+}</code></pre>
+
+            <h3>Abstract Classes and Inheritance</h3>
+            <p>Abstract classes are designed to be extended. They can contain abstract methods that must be implemented
+                by subclasses.</p>
+            <pre><code>public abstract class Shape {
+    protected String color;
+    
+    public Shape(String color) {
+        this.color = color;
+    }
+    
+    public abstract double getArea();
+    
+    public void display() {
+        System.out.println("Color: " + color);
+    }
+}
+
+public class Circle extends Shape {
+    private double radius;
+    
+    public Circle(String color, double radius) {
+        super(color);
+        this.radius = radius;
+    }
+    
+    @Override
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+}</code></pre>
+
+            <h3>Best Practices</h3>
+            <ul>
+                <li>Use inheritance only when there's a genuine "is-a" relationship</li>
+                <li>Prefer composition over inheritance when possible</li>
+                <li>Don't use inheritance just to reuse code</li>
+                <li>Keep inheritance hierarchies shallow</li>
+                <li>Use abstract classes for common behavior</li>
+                <li>Document inheritance relationships clearly</li>
+            </ul>
+
+            <h3>Common Pitfalls</h3>
+            <ul>
+                <li>Deep inheritance hierarchies</li>
+                <li>Inheritance for code reuse instead of polymorphism</li>
+                <li>Breaking encapsulation by exposing superclass internals</li>
+                <li>Not calling super() in constructors</li>
+                <li>Overriding methods inappropriately</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 OOP in Java Guide. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

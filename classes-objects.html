@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes and Objects - OOP in Java</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Object-Oriented Programming in Java</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="classes-objects.html">Classes & Objects</a></li>
+                <li><a href="encapsulation.html">Encapsulation</a></li>
+                <li><a href="inheritance.html">Inheritance</a></li>
+                <li><a href="polymorphism.html">Polymorphism</a></li>
+                <li><a href="abstraction.html">Abstraction</a></li>
+                <li><a href="advanced-topics.html">Advanced Topics</a></li>
+                <li><a href="examples.html">Real-World Examples</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Classes and Objects</h2>
+            <p>In Java, a <strong>class</strong> is a blueprint or template for creating objects. It defines the
+                structure and behavior that objects of that class will have. An <strong>object</strong> is an instance
+                of a class, representing a real-world entity with its own state and behavior.</p>
+
+            <h3>Defining a Class</h3>
+            <p>A class in Java is defined using the <code>class</code> keyword, followed by the class name and a body
+                enclosed in curly braces.</p>
+            <pre><code>public class Car {
+    // Fields (attributes)
+    String color;
+    String model;
+    int year;
+    
+    // Methods (behaviors)
+    void start() {
+        System.out.println("Car started");
+    }
+    
+    void stop() {
+        System.out.println("Car stopped");
+    }
+}</code></pre>
+
+            <h3>Creating Objects</h3>
+            <p>Objects are created using the <code>new</code> keyword followed by the class constructor.</p>
+            <pre><code>// Creating objects
+Car myCar = new Car();
+Car anotherCar = new Car();
+
+// Accessing fields
+myCar.color = "Red";
+myCar.model = "Toyota";
+myCar.year = 2020;
+
+// Calling methods
+myCar.start();
+myCar.stop();</code></pre>
+
+            <div class="output">
+                <pre>Car started
+Car stopped</pre>
+            </div>
+
+            <h3>Constructors</h3>
+            <p>Constructors are special methods used to initialize objects. They have the same name as the class and no
+                return type.</p>
+
+            <h4>Default Constructor</h4>
+            <p>If no constructor is defined, Java provides a default constructor.</p>
+
+            <h4>Parameterized Constructor</h4>
+            <pre><code>public class Car {
+    String color;
+    String model;
+    int year;
+    
+    // Parameterized constructor
+    public Car(String c, String m, int y) {
+        color = c;
+        model = m;
+        year = y;
+    }
+    
+    // Default constructor
+    public Car() {
+        // Default values
+        color = "White";
+        model = "Unknown";
+        year = 2023;
+    }
+}</code></pre>
+
+            <h4>Constructor Overloading</h4>
+            <p>You can have multiple constructors with different parameters.</p>
+            <pre><code>public Car(String c, String m) {
+    color = c;
+    model = m;
+    year = 2023;
+}
+
+public Car(String c) {
+    color = c;
+    model = "Unknown";
+    year = 2023;
+}</code></pre>
+
+            <h3>Instance Variables vs. Local Variables</h3>
+            <ul>
+                <li><strong>Instance Variables:</strong> Declared inside a class but outside methods. Each object has
+                    its own copy.</li>
+                <li><strong>Local Variables:</strong> Declared inside methods. Exist only during method execution.</li>
+            </ul>
+
+            <h3>The 'this' Keyword</h3>
+            <p>The <code>this</code> keyword refers to the current object instance. It's used to distinguish between
+                instance variables and parameters with the same name.</p>
+            <pre><code>public class Car {
+    String color;
+    
+    public void setColor(String color) {
+        this.color = color;  // 'this.color' refers to instance variable
+    }
+}</code></pre>
+
+            <h3>Methods</h3>
+            <p>Methods define the behavior of objects. They can have parameters and return values.</p>
+
+            <h4>Method Signature</h4>
+            <p>Consists of method name and parameter list (including types).</p>
+
+            <h4>Return Types</h4>
+            <ul>
+                <li><code>void</code>: No return value</li>
+                <li>Primitive types: <code>int</code>, <code>double</code>, etc.</li>
+                <li>Reference types: Objects, arrays, etc.</li>
+            </ul>
+
+            <h4>Method Overloading</h4>
+            <p>Multiple methods with the same name but different parameters.</p>
+            <pre><code>public int add(int a, int b) {
+    return a + b;
+}
+
+public double add(double a, double b) {
+    return a + b;
+}
+
+public int add(int a, int b, int c) {
+    return a + b + c;
+}</code></pre>
+
+            <h3>Access Modifiers</h3>
+            <ul>
+                <li><code>public</code>: Accessible from anywhere</li>
+                <li><code>private</code>: Accessible only within the same class</li>
+                <li><code>protected</code>: Accessible within the same package and subclasses</li>
+                <li><code>default</code> (no modifier): Accessible within the same package</li>
+            </ul>
+
+            <h3>Static Members</h3>
+            <p>Static members belong to the class rather than instances. They can be accessed without creating objects.
+            </p>
+            <pre><code>public class Car {
+    static int totalCars = 0;
+    
+    public Car() {
+        totalCars++;
+    }
+    
+    static void showTotalCars() {
+        System.out.println("Total cars: " + totalCars);
+    }
+}
+
+// Usage
+Car car1 = new Car();
+Car car2 = new Car();
+Car.showTotalCars();  // Output: Total cars: 2</code></pre>
+
+            <div class="output">
+                <pre>Total cars: 2</pre>
+            </div>
+
+            <div class="output">
+                <pre>Total cars: 2</pre>
+            </div>
+
+            <h3>Final Keyword</h3>
+            <ul>
+                <li><code>final</code> variables: Cannot be changed after initialization</li>
+                <li><code>final</code> methods: Cannot be overridden</li>
+                <li><code>final</code> classes: Cannot be subclassed</li>
+            </ul>
+
+            <h3>Object Lifecycle</h3>
+            <ol>
+                <li><strong>Creation:</strong> Using <code>new</code> keyword</li>
+                <li><strong>Initialization:</strong> Constructor execution</li>
+                <li><strong>Usage:</strong> Accessing fields and calling methods</li>
+                <li><strong>Destruction:</strong> Garbage collection (automatic in Java)</li>
+            </ol>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 OOP in Java Guide. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

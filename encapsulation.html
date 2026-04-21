@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encapsulation - OOP in Java</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Object-Oriented Programming in Java</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="classes-objects.html">Classes & Objects</a></li>
+                <li><a href="encapsulation.html">Encapsulation</a></li>
+                <li><a href="inheritance.html">Inheritance</a></li>
+                <li><a href="polymorphism.html">Polymorphism</a></li>
+                <li><a href="abstraction.html">Abstraction</a></li>
+                <li><a href="advanced-topics.html">Advanced Topics</a></li>
+                <li><a href="examples.html">Real-World Examples</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Encapsulation</h2>
+            <p>Encapsulation is the mechanism of wrapping data (fields) and code (methods) together as a single unit. It
+                restricts direct access to some of an object's components, which is a means of preventing accidental
+                interference and misuse of the data.</p>
+
+            <h3>Why Encapsulation?</h3>
+            <ul>
+                <li><strong>Data Hiding:</strong> Internal state is hidden from outside interference</li>
+                <li><strong>Increased Flexibility:</strong> Implementation can be changed without affecting other parts
+                    of the code</li>
+                <li><strong>Reusability:</strong> Encapsulated code can be reused in different contexts</li>
+                <li><strong>Testing:</strong> Easier to test individual components</li>
+            </ul>
+
+            <h3>Access Modifiers</h3>
+            <p>Java provides four access modifiers to control visibility:</p>
+            <ul>
+                <li><code>public</code>: Accessible from anywhere</li>
+                <li><code>private</code>: Accessible only within the same class</li>
+                <li><code>protected</code>: Accessible within the same package and subclasses</li>
+                <li><code>default</code> (no modifier): Accessible within the same package</li>
+            </ul>
+
+            <h3>Encapsulated Class Example</h3>
+            <pre><code>public class BankAccount {
+    // Private fields - encapsulated
+    private String accountNumber;
+    private double balance;
+    private String ownerName;
+    
+    // Public constructor
+    public BankAccount(String accNum, String name) {
+        this.accountNumber = accNum;
+        this.ownerName = name;
+        this.balance = 0.0;
+    }
+    
+    // Public getter methods
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+    
+    public double getBalance() {
+        return balance;
+    }
+    
+    public String getOwnerName() {
+        return ownerName;
+    }
+    
+    // Public setter methods with validation
+    public void setOwnerName(String name) {
+        if (name != null && !name.trim().isEmpty()) {
+            this.ownerName = name;
+        }
+    }
+    
+    // Public methods for operations
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposited: $" + amount);
+        } else {
+            System.out.println("Invalid deposit amount");
+        }
+    }
+    
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            System.out.println("Withdrawn: $" + amount);
+        } else {
+            System.out.println("Invalid withdrawal amount or insufficient funds");
+        }
+    }
+}</code></pre>
+
+            <div class="output">
+                <pre>Deposited: $1000.0
+Withdrawn: $200.0
+Current Balance: $800.0</pre>
+            </div>
+
+            <h3>Benefits of Getters and Setters</h3>
+            <ul>
+                <li><strong>Validation:</strong> Check data before setting</li>
+                <li><strong>Flexibility:</strong> Change internal representation without changing interface</li>
+                <li><strong>Debugging:</strong> Add logging or breakpoints</li>
+                <li><strong>Security:</strong> Control access to sensitive data</li>
+            </ul>
+
+            <h3>Read-Only and Write-Only Properties</h3>
+            <pre><code>public class Person {
+    private String name;
+    private int age;
+    
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+    
+    // Read-only property
+    public String getName() {
+        return name;
+    }
+    
+    // Read-write property
+    public int getAge() {
+        return age;
+    }
+    
+    public void setAge(int age) {
+        if (age >= 0 && age <= 150) {
+            this.age = age;
+        }
+    }
+    
+    // Write-only property (rare, but possible)
+    private String password;
+    
+    public void setPassword(String password) {
+        if (password.length() >= 8) {
+            this.password = hashPassword(password);
+        }
+    }
+    
+    private String hashPassword(String pwd) {
+        // Hashing logic here
+        return pwd; // Simplified
+    }
+}</code></pre>
+
+            <h3>Immutable Classes</h3>
+            <p>Immutable classes don't allow modification after creation. All fields are final and private.</p>
+            <pre><code>public final class ImmutablePoint {
+    private final int x;
+    private final int y;
+    
+    public ImmutablePoint(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+    
+    public int getX() {
+        return x;
+    }
+    
+    public int getY() {
+        return y;
+    }
+    
+    // No setters - object is immutable
+}</code></pre>
+
+            <h3>Package-Private Encapsulation</h3>
+            <p>Sometimes, classes in the same package need to access each other's internals.</p>
+            <pre><code>// In package com.example
+class PackagePrivateClass {
+    // Default (package-private) access
+    String internalData;
+    
+    void internalMethod() {
+        // Accessible within the same package
+    }
+}</code></pre>
+
+            <h3>Encapsulation vs. Information Hiding</h3>
+            <p>While related, encapsulation is about bundling data and methods, while information hiding is about
+                restricting access to implementation details.</p>
+
+            <h3>Best Practices</h3>
+            <ul>
+                <li>Make fields private</li>
+                <li>Provide public getters and setters as needed</li>
+                <li>Validate data in setters</li>
+                <li>Use immutable classes when possible</li>
+                <li>Consider package-private for internal APIs</li>
+                <li>Document the contract of your class clearly</li>
+            </ul>
+
+            <h3>Common Mistakes</h3>
+            <ul>
+                <li>Exposing fields directly (public fields)</li>
+                <li>Not validating input in setters</li>
+                <li>Making everything public "just in case"</li>
+                <li>Ignoring the single responsibility principle</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 OOP in Java Guide. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Topics - OOP in Java</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Object-Oriented Programming in Java</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="classes-objects.html">Classes & Objects</a></li>
+                <li><a href="encapsulation.html">Encapsulation</a></li>
+                <li><a href="inheritance.html">Inheritance</a></li>
+                <li><a href="polymorphism.html">Polymorphism</a></li>
+                <li><a href="abstraction.html">Abstraction</a></li>
+                <li><a href="advanced-topics.html">Advanced Topics</a></li>
+                <li><a href="examples.html">Real-World Examples</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Advanced OOP Topics in Java</h2>
+            <p>This section covers advanced concepts that build upon the fundamental OOP principles, including inner
+                classes, generics, enums, and design patterns.</p>
+
+            <h3>Inner Classes</h3>
+            <p>Inner classes are classes defined within another class. They have access to the outer class's members.
+            </p>
+
+            <h4>Member Inner Class</h4>
+            <pre><code>public class OuterClass {
+    private int outerField = 10;
+    
+    public class InnerClass {
+        public void display() {
+            System.out.println("Outer field: " + outerField);
+        }
+    }
+    
+    public void createInner() {
+        InnerClass inner = new InnerClass();
+        inner.display();
+    }
+}</code></pre>
+
+            <h4>Static Nested Class</h4>
+            <pre><code>public class OuterClass {
+    private static int staticField = 20;
+    
+    public static class StaticNestedClass {
+        public void display() {
+            System.out.println("Static field: " + staticField);
+        }
+    }
+}</code></pre>
+
+            <div class="output">
+                <pre>Static field: 20</pre>
+            </div>
+
+            <h4>Local Inner Class</h4>
+            <pre><code>public class OuterClass {
+    public void method() {
+        final int localVar = 30;
+        
+        class LocalInnerClass {
+            public void display() {
+                System.out.println("Local var: " + localVar);
+            }
+        }
+        
+        LocalInnerClass inner = new LocalInnerClass();
+        inner.display();
+    }
+}</code></pre>
+
+            <h4>Anonymous Inner Class</h4>
+            <pre><code>public interface Greeting {
+    void greet();
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Greeting greeting = new Greeting() {
+            @Override
+            public void greet() {
+                System.out.println("Hello from anonymous class!");
+            }
+        };
+        greeting.greet();
+    }
+}</code></pre>
+
+            <h3>Generics</h3>
+            <p>Generics enable types (classes and interfaces) to be parameters when defining classes, interfaces, and
+                methods.</p>
+
+            <h4>Generic Classes</h4>
+            <pre><code>public class Box&lt;T&gt; {
+    private T item;
+    
+    public void setItem(T item) {
+        this.item = item;
+    }
+    
+    public T getItem() {
+        return item;
+    }
+}
+
+Box&lt;String&gt; stringBox = new Box&lt;&gt;();
+stringBox.setItem("Hello");
+String item = stringBox.getItem();</code></pre>
+
+            <h4>Generic Methods</h4>
+            <pre><code>public class Utility {
+    public static &lt;T&gt; void printArray(T[] array) {
+        for (T element : array) {
+            System.out.println(element);
+        }
+    }
+}</code></pre>
+
+            <h4>Bounded Type Parameters</h4>
+            <pre><code>public class NumberBox&lt;T extends Number&gt; {
+    private T number;
+    
+    public double getDoubleValue() {
+        return number.doubleValue();
+    }
+}</code></pre>
+
+            <h4>Wildcards</h4>
+            <pre><code>public void processList(List&lt;? extends Number&gt; list) {
+    // Can read Numbers from list
+    for (Number num : list) {
+        System.out.println(num);
+    }
+}
+
+public void addNumbers(List&lt;? super Integer&gt; list) {
+    // Can add Integers to list
+    list.add(42);
+}</code></pre>
+
+            <h3>Enums</h3>
+            <p>Enums are special classes that represent a group of constants.</p>
+
+            <h4>Basic Enum</h4>
+            <pre><code>public enum Day {
+    MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+}
+
+Day today = Day.MONDAY;
+System.out.println(today); // MONDAY</code></pre>
+
+            <h4>Enum with Fields and Methods</h4>
+            <pre><code>public enum Planet {
+    MERCURY(3.303e+23, 2.4397e6),
+    VENUS(4.869e+24, 6.0518e6),
+    EARTH(5.976e+24, 6.37814e6);
+    
+    private final double mass; // in kilograms
+    private final double radius; // in meters
+    
+    Planet(double mass, double radius) {
+        this.mass = mass;
+        this.radius = radius;
+    }
+    
+    public double getMass() {
+        return mass;
+    }
+    
+    public double getRadius() {
+        return radius;
+    }
+    
+    public double surfaceGravity() {
+        double G = 6.67300E-11;
+        return G * mass / (radius * radius);
+    }
+}</code></pre>
+
+            <h4>Enum with Abstract Methods</h4>
+            <pre><code>public enum Operation {
+    PLUS {
+        public double apply(double x, double y) {
+            return x + y;
+        }
+    },
+    MINUS {
+        public double apply(double x, double y) {
+            return x - y;
+        }
+    };
+    
+    public abstract double apply(double x, double y);
+}</code></pre>
+
+            <h3>Annotations</h3>
+            <p>Annotations provide metadata about code elements.</p>
+
+            <h4>Built-in Annotations</h4>
+            <ul>
+                <li><code>@Override</code> - Indicates method overriding</li>
+                <li><code>@Deprecated</code> - Marks deprecated elements</li>
+                <li><code>@SuppressWarnings</code> - Suppresses compiler warnings</li>
+                <li><code>@FunctionalInterface</code> - Marks functional interfaces</li>
+            </ul>
+
+            <h4>Custom Annotations</h4>
+            <pre><code>@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface Test {
+    String value() default "";
+}
+
+public class TestClass {
+    @Test("Unit test for method")
+    public void testMethod() {
+        // Test implementation
+    }
+}</code></pre>
+
+            <h3>Reflection</h3>
+            <p>Reflection allows inspection and modification of classes, methods, and fields at runtime.</p>
+            <pre><code>import java.lang.reflect.*;
+
+public class ReflectionExample {
+    public static void main(String[] args) throws Exception {
+        Class&lt;?&gt; clazz = Class.forName("java.util.ArrayList");
+        
+        // Get methods
+        Method[] methods = clazz.getMethods();
+        
+        // Create instance
+        Object list = clazz.newInstance();
+        
+        // Invoke method
+        Method addMethod = clazz.getMethod("add", Object.class);
+        addMethod.invoke(list, "Hello");
+        
+        System.out.println(list);
+    }
+}</code></pre>
+
+            <h3>Design Patterns</h3>
+            <p>Design patterns are reusable solutions to common software design problems.</p>
+
+            <h4>Singleton Pattern</h4>
+            <pre><code>public class Singleton {
+    private static Singleton instance;
+    
+    private Singleton() {}
+    
+    public static synchronized Singleton getInstance() {
+        if (instance == null) {
+            instance = new Singleton();
+        }
+        return instance;
+    }
+}</code></pre>
+
+            <h4>Factory Pattern</h4>
+            <pre><code>public interface Shape {
+    void draw();
+}
+
+public class ShapeFactory {
+    public static Shape createShape(String type) {
+        switch (type) {
+            case "circle":
+                return new Circle();
+            case "rectangle":
+                return new Rectangle();
+            default:
+                throw new IllegalArgumentException("Unknown shape type");
+        }
+    }
+}</code></pre>
+
+            <h4>Observer Pattern</h4>
+            <pre><code>public interface Observer {
+    void update(String message);
+}
+
+public class Subject {
+    private List&lt;Observer&gt; observers = new ArrayList&lt;&gt;();
+    
+    public void addObserver(Observer observer) {
+        observers.add(observer);
+    }
+    
+    public void notifyObservers(String message) {
+        for (Observer observer : observers) {
+            observer.update(message);
+        }
+    }
+}</code></pre>
+
+            <h3>Object Cloning</h3>
+            <p>Creating copies of objects.</p>
+
+            <h4>Shallow Copy</h4>
+            <pre><code>public class Person implements Cloneable {
+    private String name;
+    private Address address;
+    
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        return super.clone(); // Shallow copy
+    }
+}</code></pre>
+
+            <h4>Deep Copy</h4>
+            <pre><code>@Override
+public Object clone() throws CloneNotSupportedException {
+    Person cloned = (Person) super.clone();
+    cloned.address = (Address) address.clone(); // Deep copy
+    return cloned;
+}</code></pre>
+
+            <h3>Serialization</h3>
+            <p>Converting objects to byte streams and vice versa.</p>
+            <pre><code>import java.io.*;
+
+public class Person implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private String name;
+    private transient int age; // Won't be serialized
+    
+    // Getters and setters
+}
+
+public class SerializationExample {
+    public static void main(String[] args) throws Exception {
+        Person person = new Person();
+        person.setName("John");
+        person.setAge(30);
+        
+        // Serialize
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("person.ser"))) {
+            out.writeObject(person);
+        }
+        
+        // Deserialize
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("person.ser"))) {
+            Person deserialized = (Person) in.readObject();
+            System.out.println(deserialized.getName()); // John
+            System.out.println(deserialized.getAge()); // 0 (transient)
+        }
+    }
+}</code></pre>
+
+            <h3>Immutable Objects</h3>
+            <pre><code>public final class ImmutablePerson {
+    private final String name;
+    private final int age;
+    private final List&lt;String&gt; hobbies;
+    
+    public ImmutablePerson(String name, int age, List&lt;String&gt; hobbies) {
+        this.name = name;
+        this.age = age;
+        this.hobbies = List.copyOf(hobbies); // Defensive copy
+    }
+    
+    public String getName() { return name; }
+    public int getAge() { return age; }
+    public List&lt;String&gt; getHobbies() { return hobbies; } // Returns immutable view
+}</code></pre>
+
+            <h3>Best Practices for Advanced OOP</h3>
+            <ul>
+                <li>Use generics to ensure type safety</li>
+                <li>Prefer enums over constants</li>
+                <li>Use design patterns appropriately</li>
+                <li>Implement proper equals() and hashCode() methods</li>
+                <li>Use immutable objects when possible</li>
+                <li>Be cautious with reflection performance</li>
+                <li>Document thread-safety guarantees</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 OOP in Java Guide. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

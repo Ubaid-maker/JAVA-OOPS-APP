@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polymorphism - OOP in Java</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Object-Oriented Programming in Java</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="classes-objects.html">Classes & Objects</a></li>
+                <li><a href="encapsulation.html">Encapsulation</a></li>
+                <li><a href="inheritance.html">Inheritance</a></li>
+                <li><a href="polymorphism.html">Polymorphism</a></li>
+                <li><a href="abstraction.html">Abstraction</a></li>
+                <li><a href="advanced-topics.html">Advanced Topics</a></li>
+                <li><a href="examples.html">Real-World Examples</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Polymorphism</h2>
+            <p>Polymorphism is the ability of an object to take on many forms. In Java, it allows methods to behave
+                differently based on the actual object that is calling them, even if they share the same method name.
+            </p>
+
+            <h3>Types of Polymorphism</h3>
+            <h4>Compile-time Polymorphism (Static Binding)</h4>
+            <p>Also known as method overloading. Resolved at compile time.</p>
+
+            <h4>Runtime Polymorphism (Dynamic Binding)</h4>
+            <p>Also known as method overriding. Resolved at runtime.</p>
+
+            <h3>Method Overloading</h3>
+            <p>Multiple methods with the same name but different parameters in the same class.</p>
+            <pre><code>public class Calculator {
+    // Method overloading
+    public int add(int a, int b) {
+        return a + b;
+    }
+    
+    public double add(double a, double b) {
+        return a + b;
+    }
+    
+    public int add(int a, int b, int c) {
+        return a + b + c;
+    }
+    
+    public String add(String a, String b) {
+        return a + b;
+    }
+}
+
+// Usage
+Calculator calc = new Calculator();
+System.out.println(calc.add(5, 3));        // 8
+System.out.println(calc.add(5.5, 3.2));    // 8.7
+System.out.println(calc.add(1, 2, 3));     // 6
+System.out.println(calc.add("Hello", " World")); // "Hello World"</code></pre>
+
+            <div class="output">
+                <pre>8
+8.7
+6
+Hello World</pre>
+            </div>
+
+            <h4>Rules for Method Overloading</h4>
+            <ul>
+                <li>Same method name</li>
+                <li>Different parameter list (number, types, or order)</li>
+                <li>Return type can be different</li>
+                <li>Can change access modifiers</li>
+                <li>Cannot overload by changing only return type</li>
+            </ul>
+
+            <h3>Method Overriding</h3>
+            <p>Subclass provides a specific implementation of a method defined in its superclass.</p>
+            <pre><code>public class Animal {
+    public void makeSound() {
+        System.out.println("Some generic animal sound");
+    }
+    
+    public void move() {
+        System.out.println("Animal is moving");
+    }
+}
+
+public class Dog extends Animal {
+    @Override
+    public void makeSound() {
+        System.out.println("Woof!");
+    }
+    
+    @Override
+    public void move() {
+        System.out.println("Dog is running");
+    }
+}
+
+public class Cat extends Animal {
+    @Override
+    public void makeSound() {
+        System.out.println("Meow!");
+    }
+    
+    @Override
+    public void move() {
+        System.out.println("Cat is walking");
+    }
+}</code></pre>
+
+            <h4>Rules for Method Overriding</h4>
+            <ul>
+                <li>Same method signature</li>
+                <li>Same or covariant return type</li>
+                <li>Access modifier must be same or more permissive</li>
+                <li>Cannot override final, static, or private methods</li>
+                <li>Checked exceptions must be same or subclasses</li>
+                <li>Use @Override annotation</li>
+            </ul>
+
+            <h3>Dynamic Method Dispatch</h3>
+            <p>The mechanism by which a call to an overridden method is resolved at runtime.</p>
+            <pre><code>// Polymorphic behavior
+Animal animal1 = new Dog();
+Animal animal2 = new Cat();
+
+animal1.makeSound();  // Outputs: Woof!
+animal2.makeSound();  // Outputs: Meow!
+
+// Array of animals
+Animal[] animals = {new Dog(), new Cat(), new Dog()};
+for (Animal animal : animals) {
+    animal.makeSound();  // Each animal makes its own sound
+}</code></pre>
+
+            <h3>Polymorphism with Constructors</h3>
+            <p>Constructors cannot be overridden, but they can be overloaded.</p>
+            <pre><code>public class Shape {
+    private String color;
+    
+    public Shape() {
+        this.color = "Black";
+    }
+    
+    public Shape(String color) {
+        this.color = color;
+    }
+}</code></pre>
+
+            <h3>Polymorphism and instanceof</h3>
+            <p>Use <code>instanceof</code> to check object types at runtime.</p>
+            <pre><code>public void processAnimal(Animal animal) {
+    if (animal instanceof Dog) {
+        Dog dog = (Dog) animal;  // Casting
+        dog.fetch();
+    } else if (animal instanceof Cat) {
+        Cat cat = (Cat) animal;
+        cat.climb();
+    }
+}</code></pre>
+
+            <h3>Covariant Return Types</h3>
+            <p>Since Java 5, overridden methods can return a more specific type.</p>
+            <pre><code>public class Animal {
+    public Animal reproduce() {
+        return new Animal();
+    }
+}
+
+public class Dog extends Animal {
+    @Override
+    public Dog reproduce() {  // Covariant return type
+        return new Dog();
+    }
+}</code></pre>
+
+            <h3>Polymorphism with Interfaces</h3>
+            <p>Interfaces enable polymorphism across unrelated classes.</p>
+            <pre><code>public interface Drawable {
+    void draw();
+}
+
+public class Circle implements Drawable {
+    @Override
+    public void draw() {
+        System.out.println("Drawing a circle");
+    }
+}
+
+public class Rectangle implements Drawable {
+    @Override
+    public void draw() {
+        System.out.println("Drawing a rectangle");
+    }
+}
+
+// Usage
+Drawable[] shapes = {new Circle(), new Rectangle()};
+for (Drawable shape : shapes) {
+    shape.draw();
+}</code></pre>
+
+            <h3>Polymorphism with Abstract Classes</h3>
+            <pre><code>public abstract class Vehicle {
+    public abstract void start();
+    public abstract void stop();
+}
+
+public class Car extends Vehicle {
+    @Override
+    public void start() {
+        System.out.println("Car starting with key");
+    }
+    
+    @Override
+    public void stop() {
+        System.out.println("Car stopping with brakes");
+    }
+}
+
+public class Motorcycle extends Vehicle {
+    @Override
+    public void start() {
+        System.out.println("Motorcycle starting with button");
+    }
+    
+    @Override
+    public void stop() {
+        System.out.println("Motorcycle stopping");
+    }
+}</code></pre>
+
+            <h3>Advantages of Polymorphism</h3>
+            <ul>
+                <li><strong>Flexibility:</strong> Same interface, different implementations</li>
+                <li><strong>Extensibility:</strong> Add new classes without changing existing code</li>
+                <li><strong>Maintainability:</strong> Easier to modify and extend code</li>
+                <li><strong>Code Reusability:</strong> Common interfaces for different objects</li>
+            </ul>
+
+            <h3>Polymorphism vs. Overloading vs. Overriding</h3>
+            <table>
+                <tr>
+                    <th>Aspect</th>
+                    <th>Overloading</th>
+                    <th>Overriding</th>
+                    <th>Polymorphism</th>
+                </tr>
+                <tr>
+                    <td>When</td>
+                    <td>Compile-time</td>
+                    <td>Runtime</td>
+                    <td>Runtime</td>
+                </tr>
+                <tr>
+                    <td>Methods</td>
+                    <td>Same class</td>
+                    <td>Inheritance hierarchy</td>
+                    <td>Inheritance/interfaces</td>
+                </tr>
+                <tr>
+                    <td>Parameters</td>
+                    <td>Different</td>
+                    <td>Same</td>
+                    <td>Same</td>
+                </tr>
+                <tr>
+                    <td>Return type</td>
+                    <td>Can differ</td>
+                    <td>Same/covariant</td>
+                    <td>Same/covariant</td>
+                </tr>
+            </table>
+
+            <h3>Best Practices</h3>
+            <ul>
+                <li>Use @Override annotation consistently</li>
+                <li>Follow Liskov Substitution Principle</li>
+                <li>Prefer interfaces over abstract classes for polymorphism</li>
+                <li>Avoid method overloading with too many variations</li>
+                <li>Document polymorphic behavior clearly</li>
+                <li>Use polymorphism to reduce conditional statements</li>
+            </ul>
+
+            <h3>Common Mistakes</h3>
+            <ul>
+                <li>Forgetting @Override annotation</li>
+                <li>Changing method signatures when overriding</li>
+                <li>Not handling runtime type checking properly</li>
+                <li>Overusing instanceof and casting</li>
+                <li>Violating Liskov Substitution Principle</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 OOP in Java Guide. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

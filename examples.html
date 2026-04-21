@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-World Examples - OOP in Java</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Object-Oriented Programming in Java</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="classes-objects.html">Classes & Objects</a></li>
+                <li><a href="encapsulation.html">Encapsulation</a></li>
+                <li><a href="inheritance.html">Inheritance</a></li>
+                <li><a href="polymorphism.html">Polymorphism</a></li>
+                <li><a href="abstraction.html">Abstraction</a></li>
+                <li><a href="advanced-topics.html">Advanced Topics</a></li>
+                <li><a href="examples.html">Real-World Examples</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Real-World OOP Examples in Java</h2>
+            <p>This section demonstrates OOP concepts through practical, real-world examples that you might encounter in
+                professional Java development.</p>
+
+            <h3>Banking System</h3>
+            <p>A comprehensive banking system showcasing encapsulation, inheritance, polymorphism, and abstraction.</p>
+
+            <h4>Abstract Account Class</h4>
+            <pre><code>public abstract class Account {
+    protected String accountNumber;
+    protected String ownerName;
+    protected double balance;
+    protected double interestRate;
+    
+    public Account(String accountNumber, String ownerName, double initialBalance) {
+        this.accountNumber = accountNumber;
+        this.ownerName = ownerName;
+        this.balance = initialBalance;
+        this.interestRate = 0.0;
+    }
+    
+    public abstract void deposit(double amount);
+    public abstract void withdraw(double amount);
+    public abstract void calculateInterest();
+    
+    public double getBalance() {
+        return balance;
+    }
+    
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+    
+    public String getOwnerName() {
+        return ownerName;
+    }
+    
+    protected void updateBalance(double amount) {
+        this.balance += amount;
+    }
+}</code></pre>
+
+            <h4>Savings Account Implementation</h4>
+            <pre><code>public class SavingsAccount extends Account {
+    private static final double MINIMUM_BALANCE = 500.0;
+    
+    public SavingsAccount(String accountNumber, String ownerName, double initialBalance) {
+        super(accountNumber, ownerName, initialBalance);
+        this.interestRate = 0.04; // 4% interest
+    }
+    
+    @Override
+    public void deposit(double amount) {
+        if (amount > 0) {
+            updateBalance(amount);
+            System.out.println("Deposited $" + amount + " to savings account");
+        }
+    }
+    
+    @Override
+    public void withdraw(double amount) {
+        if (amount > 0 && (balance - amount) >= MINIMUM_BALANCE) {
+            updateBalance(-amount);
+            System.out.println("Withdrawn $" + amount + " from savings account");
+        } else {
+            System.out.println("Insufficient funds or minimum balance requirement not met");
+        }
+    }
+    
+    @Override
+    public void calculateInterest() {
+        double interest = balance * interestRate;
+        updateBalance(interest);
+        System.out.println("Interest added: $" + interest);
+    }
+}</code></pre>
+
+            <div class="output">
+                <pre>Deposited $1000.0 to savings account
+Withdrawn $200.0 from savings account
+Interest added: $32.0
+Current Balance: $832.0</pre>
+            </div>
+
+            <h4>Current Account Implementation</h4>
+            <pre><code>public class CurrentAccount extends Account {
+    private double overdraftLimit;
+    
+    public CurrentAccount(String accountNumber, String ownerName, double initialBalance) {
+        super(accountNumber, ownerName, initialBalance);
+        this.overdraftLimit = 1000.0;
+        this.interestRate = 0.0; // No interest for current accounts
+    }
+    
+    @Override
+    public void deposit(double amount) {
+        if (amount > 0) {
+            updateBalance(amount);
+            System.out.println("Deposited $" + amount + " to current account");
+        }
+    }
+    
+    @Override
+    public void withdraw(double amount) {
+        if (amount > 0 && (balance - amount) >= -overdraftLimit) {
+            updateBalance(-amount);
+            System.out.println("Withdrawn $" + amount + " from current account");
+        } else {
+            System.out.println("Withdrawal exceeds overdraft limit");
+        }
+    }
+    
+    @Override
+    public void calculateInterest() {
+        // Current accounts typically don't earn interest
+        System.out.println("No interest calculation for current account");
+    }
+}</code></pre>
+
+            <h4>Bank Class with Polymorphism</h4>
+            <pre><code>import java.util.*;
+
+public class Bank {
+    private List&lt;Account&gt; accounts;
+    
+    public Bank() {
+        this.accounts = new ArrayList&lt;&gt;();
+    }
+    
+    public void addAccount(Account account) {
+        accounts.add(account);
+    }
+    
+    public void processMonthlyInterest() {
+        for (Account account : accounts) {
+            account.calculateInterest(); // Polymorphic call
+        }
+    }
+    
+    public void displayAllBalances() {
+        for (Account account : accounts) {
+            System.out.println(account.getOwnerName() + "'s " + 
+                             account.getClass().getSimpleName() + 
+                             " balance: $" + account.getBalance());
+        }
+    }
+}</code></pre>
+
+            <h4>Usage Example</h4>
+            <pre><code>public class BankingDemo {
+    public static void main(String[] args) {
+        Bank bank = new Bank();
+        
+        // Create different types of accounts
+        Account savings = new SavingsAccount("SA001", "John Doe", 1000.0);
+        Account current = new CurrentAccount("CA001", "Jane Smith", 500.0);
+        
+        bank.addAccount(savings);
+        bank.addAccount(current);
+        
+        // Perform operations
+        savings.deposit(500);
+        current.withdraw(200);
+        
+        // Process monthly interest
+        bank.processMonthlyInterest();
+        
+        // Display balances
+        bank.displayAllBalances();
+    }
+}</code></pre>
+
+            <h3>Shape Drawing System</h3>
+            <p>A graphics system demonstrating polymorphism and the Strategy pattern.</p>
+
+            <h4>Shape Interface</h4>
+            <pre><code>public interface Shape {
+    void draw();
+    double getArea();
+    void move(int deltaX, int deltaY);
+}
+
+public interface Drawable {
+    void setColor(String color);
+    String getColor();
+}</code></pre>
+
+            <h4>Concrete Shape Classes</h4>
+            <pre><code>public class Circle implements Shape, Drawable {
+    private double radius;
+    private int x, y;
+    private String color;
+    
+    public Circle(double radius, int x, int y) {
+        this.radius = radius;
+        this.x = x;
+        this.y = y;
+        this.color = "black";
+    }
+    
+    @Override
+    public void draw() {
+        System.out.println("Drawing circle at (" + x + "," + y + ") with radius " + radius);
+    }
+    
+    @Override
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+    
+    @Override
+    public void move(int deltaX, int deltaY) {
+        this.x += deltaX;
+        this.y += deltaY;
+    }
+    
+    @Override
+    public void setColor(String color) {
+        this.color = color;
+    }
+    
+    @Override
+    public String getColor() {
+        return color;
+    }
+}
+
+public class Rectangle implements Shape, Drawable {
+    private double width, height;
+    private int x, y;
+    private String color;
+    
+    public Rectangle(double width, double height, int x, int y) {
+        this.width = width;
+        this.height = height;
+        this.x = x;
+        this.y = y;
+        this.color = "black";
+    }
+    
+    @Override
+    public void draw() {
+        System.out.println("Drawing rectangle at (" + x + "," + y + ") with size " + width + "x" + height);
+    }
+    
+    @Override
+    public double getArea() {
+        return width * height;
+    }
+    
+    @Override
+    public void move(int deltaX, int deltaY) {
+        this.x += deltaX;
+        this.y += deltaY;
+    }
+    
+    @Override
+    public void setColor(String color) {
+        this.color = color;
+    }
+    
+    @Override
+    public String getColor() {
+        return color;
+    }
+}</code></pre>
+
+            <h4>Drawing Canvas</h4>
+            <pre><code>import java.util.*;
+
+public class DrawingCanvas {
+    private List&lt;Shape&gt; shapes;
+    
+    public DrawingCanvas() {
+        this.shapes = new ArrayList&lt;&gt;();
+    }
+    
+    public void addShape(Shape shape) {
+        shapes.add(shape);
+    }
+    
+    public void drawAll() {
+        for (Shape shape : shapes) {
+            shape.draw();
+        }
+    }
+    
+    public double getTotalArea() {
+        double total = 0;
+        for (Shape shape : shapes) {
+            total += shape.getArea();
+        }
+        return total;
+    }
+    
+    public void moveAll(int deltaX, int deltaY) {
+        for (Shape shape : shapes) {
+            shape.move(deltaX, deltaY);
+        }
+    }
+    
+    public void setAllColors(String color) {
+        for (Shape shape : shapes) {
+            if (shape instanceof Drawable) {
+                ((Drawable) shape).setColor(color);
+            }
+        }
+    }
+}</code></pre>
+
+            <h4>Usage Example</h4>
+            <pre><code>public class GraphicsDemo {
+    public static void main(String[] args) {
+        DrawingCanvas canvas = new DrawingCanvas();
+        
+        Shape circle = new Circle(5.0, 10, 10);
+        Shape rectangle = new Rectangle(20.0, 10.0, 0, 0);
+        
+        canvas.addShape(circle);
+        canvas.addShape(rectangle);
+        
+        // Set colors for drawable shapes
+        canvas.setAllColors("blue");
+        
+        // Draw all shapes
+        canvas.drawAll();
+        
+        // Move all shapes
+        canvas.moveAll(5, 5);
+        
+        // Calculate total area
+        System.out.println("Total area: " + canvas.getTotalArea());
+    }
+}</code></pre>
+
+            <h3>E-commerce System</h3>
+            <p>A simplified e-commerce system with products, shopping cart, and payment processing.</p>
+
+            <h4>Product Hierarchy</h4>
+            <pre><code>public abstract class Product {
+    protected String name;
+    protected double price;
+    protected String description;
+    
+    public Product(String name, double price, String description) {
+        this.name = name;
+        this.price = price;
+        this.description = description;
+    }
+    
+    public abstract double getDiscountedPrice();
+    
+    // Getters
+    public String getName() { return name; }
+    public double getPrice() { return price; }
+    public String getDescription() { return description; }
+}
+
+public class PhysicalProduct extends Product {
+    private double weight;
+    private double shippingCost;
+    
+    public PhysicalProduct(String name, double price, String description, double weight) {
+        super(name, price, description);
+        this.weight = weight;
+        this.shippingCost = weight * 0.5; // $0.50 per kg
+    }
+    
+    @Override
+    public double getDiscountedPrice() {
+        return price + shippingCost; // No discount for physical products
+    }
+    
+    public double getShippingCost() { return shippingCost; }
+}
+
+public class DigitalProduct extends Product {
+    private String downloadLink;
+    
+    public DigitalProduct(String name, double price, String description, String downloadLink) {
+        super(name, price, description);
+        this.downloadLink = downloadLink;
+    }
+    
+    @Override
+    public double getDiscountedPrice() {
+        return price * 0.9; // 10% discount for digital products
+    }
+    
+    public String getDownloadLink() { return downloadLink; }
+}</code></pre>
+
+            <h4>Shopping Cart</h4>
+            <pre><code>import java.util.*;
+
+public class ShoppingCart {
+    private List&lt;Product&gt; items;
+    
+    public ShoppingCart() {
+        this.items = new ArrayList&lt;&gt;();
+    }
+    
+    public void addItem(Product product) {
+        items.add(product);
+    }
+    
+    public void removeItem(Product product) {
+        items.remove(product);
+    }
+    
+    public double getTotalPrice() {
+        double total = 0;
+        for (Product item : items) {
+            total += item.getDiscountedPrice();
+        }
+        return total;
+    }
+    
+    public void displayCart() {
+        System.out.println("Shopping Cart:");
+        for (Product item : items) {
+            System.out.println("- " + item.getName() + ": $" + item.getDiscountedPrice());
+        }
+        System.out.println("Total: $" + getTotalPrice());
+    }
+}</code></pre>
+
+            <h4>Payment System</h4>
+            <pre><code>public interface PaymentMethod {
+    boolean processPayment(double amount);
+    String getPaymentType();
+}
+
+public class CreditCardPayment implements PaymentMethod {
+    private String cardNumber;
+    private String expiryDate;
+    
+    public CreditCardPayment(String cardNumber, String expiryDate) {
+        this.cardNumber = cardNumber;
+        this.expiryDate = expiryDate;
+    }
+    
+    @Override
+    public boolean processPayment(double amount) {
+        // Simulate payment processing
+        System.out.println("Processing credit card payment of $" + amount);
+        return true; // Assume success
+    }
+    
+    @Override
+    public String getPaymentType() {
+        return "Credit Card";
+    }
+}
+
+public class PayPalPayment implements PaymentMethod {
+    private String email;
+    
+    public PayPalPayment(String email) {
+        this.email = email;
+    }
+    
+    @Override
+    public boolean processPayment(double amount) {
+        // Simulate PayPal payment
+        System.out.println("Processing PayPal payment of $" + amount + " for " + email);
+        return true; // Assume success
+    }
+    
+    @Override
+    public String getPaymentType() {
+        return "PayPal";
+    }
+}</code></pre>
+
+            <h4>Order Processing</h4>
+            <pre><code>public class Order {
+    private ShoppingCart cart;
+    private PaymentMethod paymentMethod;
+    private String customerEmail;
+    
+    public Order(ShoppingCart cart, PaymentMethod paymentMethod, String customerEmail) {
+        this.cart = cart;
+        this.paymentMethod = paymentMethod;
+        this.customerEmail = customerEmail;
+    }
+    
+    public boolean processOrder() {
+        double total = cart.getTotalPrice();
+        
+        System.out.println("Processing order for " + customerEmail);
+        System.out.println("Payment method: " + paymentMethod.getPaymentType());
+        System.out.println("Total amount: $" + total);
+        
+        boolean paymentSuccess = paymentMethod.processPayment(total);
+        
+        if (paymentSuccess) {
+            System.out.println("Order processed successfully!");
+            sendConfirmationEmail();
+        } else {
+            System.out.println("Payment failed. Order cancelled.");
+        }
+        
+        return paymentSuccess;
+    }
+    
+    private void sendConfirmationEmail() {
+        System.out.println("Confirmation email sent to " + customerEmail);
+    }
+}</code></pre>
+
+            <h4>Complete E-commerce Demo</h4>
+            <pre><code>public class EcommerceDemo {
+    public static void main(String[] args) {
+        // Create products
+        Product book = new PhysicalProduct("Java Programming Book", 49.99, 
+                                         "Comprehensive Java guide", 1.2);
+        Product software = new DigitalProduct("IDE License", 99.99, 
+                                            "Professional development tool", 
+                                            "https://download.example.com/ide");
+        
+        // Create shopping cart
+        ShoppingCart cart = new ShoppingCart();
+        cart.addItem(book);
+        cart.addItem(software);
+        
+        // Display cart
+        cart.displayCart();
+        
+        // Create payment method
+        PaymentMethod payment = new CreditCardPayment("1234-5678-9012-3456", "12/25");
+        
+        // Process order
+        Order order = new Order(cart, payment, "customer@example.com");
+        order.processOrder();
+    }
+}</code></pre>
+
+            <h3>Key Takeaways</h3>
+            <ul>
+                <li>OOP principles work together to create flexible, maintainable systems</li>
+                <li>Polymorphism enables treating different objects uniformly</li>
+                <li>Abstraction hides complexity while exposing essential functionality</li>
+                <li>Encapsulation protects data integrity</li>
+                <li>Inheritance promotes code reuse</li>
+                <li>Real-world systems often combine multiple design patterns</li>
+                <li>Interface-based design enables loose coupling</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 OOP in Java Guide. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>
